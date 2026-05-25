@@ -1,0 +1,104 @@
+/* Header site-branding: black bar same width as menu */
+.site-header .site-branding {
+    background: #060608;
+    width: 100%;
+    float: none;
+    text-align: left;
+    padding: 10px 0;
+    padding-left: 15px;
+}
+
+#main-navigation {
+    padding-top: 5px;
+}
+
+/* Final, Correct Slider Styles */
+
+.slider-container {
+    position: relative;
+    width: 90%;
+    height: 430px;
+    overflow: hidden;
+    margin: 0 auto;
+    margin-left: -0.1%;
+}
+
+.slider-track {
+    display: flex;
+    height: 100%;
+    /* JS will set the width and initial transform */
+}
+
+.slider-track.transitioning {
+    transition: transform 0.5s ease-in-out;
+}
+
+.most-recent-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative; /* For positioning the title */
+}
+
+.most-recent-slide .cover-image-show {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.most-recent-slide .post-title-recent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 24px;
+    line-height: 1.3;
+    z-index: 2; /* Ensure title is above the gradient */
+    mix-blend-mode: normal; /* Override theme's 'difference' mode to ensure pure white color */
+}
+
+/* Gradient overlay for title readability */
+.most-recent-slide::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%; /* Gradient height, slightly more than 1/4 for better effect */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 1; /* Place gradient between image and text */
+  pointer-events: none; /* Make sure the overlay doesn't block clicks on the link */
+}
+
+/* Navigation Buttons */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    cursor: pointer;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.3);
+    user-select: none;
+    transition: background-color 0.3s ease;
+}
+
+.slider-nav:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.slider-nav.prev {
+    left: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+.slider-nav.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
